@@ -1351,14 +1351,14 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
 
     const outlineRowsFromLookml = [
       {
-        "dim_product_hierarchy.hierarchy_id": "total_ihg",
+        "dim_product_hierarchy.hierarchy_id": "total_horizon",
         "dim_product_hierarchy.member_id": "ALL",
         "dim_product_hierarchy.parent_id": "ROOT",
-        "dim_product_hierarchy.member_label": "Total IHG",
+        "dim_product_hierarchy.member_label": "Total Horizon",
         "dim_product_hierarchy.level_num": 0,
       },
       {
-        "dim_product_hierarchy.hierarchy_id": "total_ihg",
+        "dim_product_hierarchy.hierarchy_id": "total_horizon",
         "dim_product_hierarchy.member_id": "DEPT:AMER Operations",
         "dim_product_hierarchy.parent_id": "ALL",
         "dim_product_hierarchy.member_label": "AMER Operations",
@@ -1420,9 +1420,9 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       null,
       lookmlCfg,
     );
-    expect(fromLookml.map((h) => h.id)).toEqual(["total_ihg", "country"]);
+    expect(fromLookml.map((h) => h.id)).toEqual(["total_horizon", "country"]);
     expect(fromLookml.some((h) => h.id === "json_only_tree")).toBe(false);
-    expect(fromLookml[0].rootLabel).toBe("Total IHG");
+    expect(fromLookml[0].rootLabel).toBe("Total Horizon");
     expect(fromLookml[0].defaultExpandedIds).toEqual([
       "ROOT",
       "ALL",
@@ -1441,7 +1441,7 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       },
       initial_state: {
         year: "2026-09",
-        default_hierarchy: "total_ihg",
+        default_hierarchy: "total_horizon",
         show_left_metrics_pane: true,
         expanded_member_ids: ["ROOT", "ALL", "DEPT:AMER Operations"],
       },
@@ -1490,8 +1490,8 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
     };
 
     // Ragged hierarchy:
-    // - L0: Total IHG (ALL)
-    //   - L1: Six senses Total (DEPT:Six senses Total) -> RAGGED SHALLOW TERMINAL LEAF at L1!
+    // - L0: Total Horizon (ALL)
+    //   - L1: Solstice Resorts Total (DEPT:Solstice Resorts Total) -> RAGGED SHALLOW TERMINAL LEAF at L1!
     //   - L1: AMER Operations (DEPT:AMER Operations) -> deeper branch
     //     - L2: Managed Ops (CAT:AMER|Managed) -> deeper branch at L2
     const raggedBrandRows = [
@@ -1499,42 +1499,42 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       {
         "dim_product_hierarchy.member_id": { value: "ALL" },
         "dim_product_hierarchy.parent_id": { value: "ROOT" },
-        "dim_product_hierarchy.member_label": { value: "Total IHG" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG" },
+        "dim_product_hierarchy.member_label": { value: "Total Horizon" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon" },
         "dim_product_hierarchy.level_num": { value: 0 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "Six Senses" },
+        "long_metrics.brand": { value: "Solstice Resorts" },
         "long_metrics.total_sale_price": { value: 120000, rendered: "$120,000" },
         "long_metrics.total_gross_margin": { value: 40000, rendered: "$40,000" },
       },
       {
         "dim_product_hierarchy.member_id": { value: "ALL" },
         "dim_product_hierarchy.parent_id": { value: "ROOT" },
-        "dim_product_hierarchy.member_label": { value: "Total IHG" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG" },
+        "dim_product_hierarchy.member_label": { value: "Total Horizon" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon" },
         "dim_product_hierarchy.level_num": { value: 0 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "InterContinental" },
+        "long_metrics.brand": { value: "Grand Meridian" },
         "long_metrics.total_sale_price": { value: 380000, rendered: "$380,000" },
         "long_metrics.total_gross_margin": { value: 160000, rendered: "$160,000" },
       },
-      // Ragged shallow terminal leaf at L1: Six senses Total (only has "Six Senses" brand; "InterContinental" is 0/#Missing)
+      // Ragged shallow terminal leaf at L1: Solstice Resorts Total (only has "Solstice Resorts" brand; "Grand Meridian" is 0/#Missing)
       {
-        "dim_product_hierarchy.member_id": { value: "DEPT:Six senses Total" },
+        "dim_product_hierarchy.member_id": { value: "DEPT:Solstice Resorts Total" },
         "dim_product_hierarchy.parent_id": { value: "ALL" },
-        "dim_product_hierarchy.member_label": { value: "Six senses Total" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG|Six senses Total" },
+        "dim_product_hierarchy.member_label": { value: "Solstice Resorts Total" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon|Solstice Resorts Total" },
         "dim_product_hierarchy.level_num": { value: 1 },
         "dim_product_hierarchy.is_leaf": { value: "Yes" },
-        "long_metrics.brand": { value: "Six Senses" },
+        "long_metrics.brand": { value: "Solstice Resorts" },
         "long_metrics.total_sale_price": { value: 120000, rendered: "$120,000" },
         "long_metrics.total_gross_margin": { value: 40000, rendered: "$40,000" },
       },
       {
-        "dim_product_hierarchy.member_id": { value: "DEPT:Six senses Total" },
+        "dim_product_hierarchy.member_id": { value: "DEPT:Solstice Resorts Total" },
         "dim_product_hierarchy.parent_id": { value: "ALL" },
-        "dim_product_hierarchy.member_label": { value: "Six senses Total" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG|Six senses Total" },
+        "dim_product_hierarchy.member_label": { value: "Solstice Resorts Total" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon|Solstice Resorts Total" },
         "dim_product_hierarchy.level_num": { value: 1 },
         "dim_product_hierarchy.is_leaf": { value: "Yes" },
         "long_metrics.brand": { value: "ZeroBrand" },
@@ -1546,10 +1546,10 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
         "dim_product_hierarchy.member_id": { value: "DEPT:AMER Operations" },
         "dim_product_hierarchy.parent_id": { value: "ALL" },
         "dim_product_hierarchy.member_label": { value: "AMER Operations" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG|AMER Operations" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon|AMER Operations" },
         "dim_product_hierarchy.level_num": { value: 1 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "InterContinental" },
+        "long_metrics.brand": { value: "Grand Meridian" },
         "long_metrics.total_sale_price": { value: 380000, rendered: "$380,000" },
         "long_metrics.total_gross_margin": { value: 160000, rendered: "$160,000" },
       },
@@ -1558,10 +1558,10 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
         "dim_product_hierarchy.member_id": { value: "CAT:AMER|Managed" },
         "dim_product_hierarchy.parent_id": { value: "DEPT:AMER Operations" },
         "dim_product_hierarchy.member_label": { value: "Managed Ops" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG|AMER Operations|Managed Ops" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon|AMER Operations|Managed Ops" },
         "dim_product_hierarchy.level_num": { value: 2 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "InterContinental" },
+        "long_metrics.brand": { value: "Grand Meridian" },
         "long_metrics.total_sale_price": { value: 250000, rendered: "$250,000" },
         "long_metrics.total_gross_margin": { value: 110000, rendered: "$110,000" },
       },
@@ -1569,10 +1569,10 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
         "dim_product_hierarchy.member_id": { value: "CAT:AMER|Managed" },
         "dim_product_hierarchy.parent_id": { value: "DEPT:AMER Operations" },
         "dim_product_hierarchy.member_label": { value: "Managed Ops" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG|AMER Operations|Managed Ops" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon|AMER Operations|Managed Ops" },
         "dim_product_hierarchy.level_num": { value: 2 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "Holiday Inn" },
+        "long_metrics.brand": { value: "Harbor Inn" },
         "long_metrics.total_sale_price": { value: 130000, rendered: "$130,000" },
         "long_metrics.total_gross_margin": { value: 50000, rendered: "$50,000" },
       },
@@ -1626,7 +1626,7 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
     expect(visibleDimCols.every((c: any) => c.hide === false)).toBe(true);
 
     // 3. Default Brand Hierarchy expansion shows the 5-row Essbase Smart View Brand structure under every visible primary node:
-    // Total Brands (L0) -> Hotel Brands (L1) -> Six Senses Hotel Brands (L2), Hotel Brands excl Six Senses (L2), Other Brands (L1)
+    // Total Brands (L0) -> Hotel Brands (L1) -> Solstice Resort Brands (L2), Hotel Brands excl Solstice (L2), Other Brands (L1)
     const brandTree = projected.secondaryTrees?.["brand"] || [];
     const defaultBrandExpanded = getDefaultExpandedSecondaryIds(brandBreakdownDim, brandTree);
     expect(defaultBrandExpanded).toEqual(["BR:TOTAL", "BR:HOTEL_BRANDS"]);
@@ -1638,16 +1638,16 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
     ).toEqual([
       { label: "Total Brands", level: 0 },
       { label: "Hotel Brands", level: 1 },
-      { label: "Six Senses Hotel Brands", level: 2 },
-      { label: "Hotel Brands excl Six Senses", level: 2 },
+      { label: "Solstice Resort Brands", level: 2 },
+      { label: "Hotel Brands excl Solstice", level: 2 },
       { label: "Other Brands", level: 1 },
     ]);
 
-    // 4 visible primary nodes (Total IHG, AMER Operations, Managed Ops, Six senses Total) × 5 visible Brand nodes = 20 rows
+    // 4 visible primary nodes (Total Horizon, AMER Operations, Managed Ops, Solstice Resorts Total) × 5 visible Brand nodes = 20 rows
     const allRows = model.getDataRows();
     expect(allRows).toHaveLength(20);
 
-    // Inspect the 5 Brand Hierarchy rows under "AMER Operations" (which has Holiday Inn=130k, InterContinental=250k, no Six Senses, and ZeroBrand=0):
+    // Inspect the 5 Brand Hierarchy rows under "AMER Operations" (which has Harbor Inn=130k, Grand Meridian=250k, no Solstice Resorts, and ZeroBrand=0):
     const amerRows = allRows.slice(5, 10);
     expect(
       amerRows.map((r: any) => ({
@@ -1671,13 +1671,13 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       },
       {
         primary: "AMER Operations",
-        brandNode: "Six Senses Hotel Brands",
+        brandNode: "Solstice Resort Brands",
         value: undefined,
         rendered: "#Missing",
       },
       {
         primary: "AMER Operations",
-        brandNode: "Hotel Brands excl Six Senses",
+        brandNode: "Hotel Brands excl Solstice",
         value: 380000,
         rendered: "$380,000",
       },
@@ -1689,12 +1689,12 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       },
     ]);
 
-    // 4. Drill down in-column on "Hotel Brands excl Six Senses" -> reveals Brand Collections ("Essentials", "Luxury & Lifestyle") at level 3,
-    // and drill down on "Essentials" -> reveals leaf brand "Holiday Inn" at level 4!
+    // 4. Drill down in-column on "Hotel Brands excl Solstice" -> reveals Brand Collections ("Essentials", "Luxury & Lifestyle") at level 3,
+    // and drill down on "Essentials" -> reveals leaf brand "Harbor Inn" at level 4!
     let expandedBrandIds = toggleSecondaryHierarchyNode(
       brandTree,
       defaultBrandExpanded,
-      "BR:HOTEL_EXCL_SX",
+      "BR:HOTEL_EXCL_SR",
     );
     expandedBrandIds = toggleSecondaryHierarchyNode(
       brandTree,
@@ -1728,10 +1728,10 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
     ).toEqual([
       { brandLabel: "Total Brands", level: 0, sales: "$380,000" },
       { brandLabel: "Hotel Brands", level: 1, sales: "$380,000" },
-      { brandLabel: "Six Senses Hotel Brands", level: 2, sales: "#Missing" },
-      { brandLabel: "Hotel Brands excl Six Senses", level: 2, sales: "$380,000" },
+      { brandLabel: "Solstice Resort Brands", level: 2, sales: "#Missing" },
+      { brandLabel: "Hotel Brands excl Solstice", level: 2, sales: "$380,000" },
       { brandLabel: "Essentials", level: 3, sales: "$130,000" },
-      { brandLabel: "Holiday Inn", level: 4, sales: "$130,000" },
+      { brandLabel: "Harbor Inn", level: 4, sales: "$130,000" },
       { brandLabel: "Luxury & Lifestyle", level: 3, sales: "$250,000" },
       { brandLabel: "Other Brands", level: 1, sales: "#Missing" },
     ]);
@@ -1756,7 +1756,7 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
     const multiDimRows = raggedBrandRows.map((r: any) => ({
       ...r,
       "long_metrics.brand_collection": {
-        value: r["long_metrics.brand"].value === "Holiday Inn" ? "Essentials" : "Luxury & Lifestyle",
+        value: r["long_metrics.brand"].value === "Harbor Inn" ? "Essentials" : "Luxury & Lifestyle",
       },
     }));
     const projectedN = projectOutlineRowsToReportTable(
@@ -1767,7 +1767,7 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       undefined,
       [collectionBreakdownDim, brandBreakdownDim],
       {
-        expandedPrimaryMemberIds: [], // Only root Total IHG visible in Col A
+        expandedPrimaryMemberIds: [], // Only root Total Horizon visible in Col A
         expandedSecondaryIds: {
           brand_collection: ["brand_collection:TOTAL"], // All Collections + Essentials + Luxury & Lifestyle (3 nodes)
           brand: [], // Only Total Brands visible in Col C (1 node)
@@ -1784,18 +1784,18 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
         r["long_metrics.total_sale_price"]?.rendered,
       ]),
     ).toEqual([
-      ["Total IHG", "All Collections", "Total Brands", "$500,000"],
-      ["Total IHG", "Essentials", "Total Brands", "#Missing"],
-      ["Total IHG", "Luxury & Lifestyle", "Total Brands", "$500,000"],
+      ["Total Horizon", "All Collections", "Total Brands", "$500,000"],
+      ["Total Horizon", "Essentials", "Total Brands", "#Missing"],
+      ["Total Horizon", "Luxury & Lifestyle", "Total Brands", "$500,000"],
     ]);
 
     // 6. URL state & breakdown_dimensions config round-trip
     const urlStr = serializeLookBaseUrlState({
-      hierarchy: "total_ihg",
+      hierarchy: "total_horizon",
       breakdown: "brand_collection,brand",
     });
     expect(parseLookBaseUrlState(urlStr)).toEqual({
-      hierarchy: "total_ihg",
+      hierarchy: "total_horizon",
       breakdown: "brand_collection,brand",
     });
     expect(discoverBreakdownDimensions(DEFAULT_CALCULATIONS_CONFIG).map((d) => d.id)).toEqual([
@@ -1828,44 +1828,44 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       {
         "dim_product_hierarchy.member_id": { value: "ALL" },
         "dim_product_hierarchy.parent_id": { value: "ROOT" },
-        "dim_product_hierarchy.member_label": { value: "Total IHG" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG" },
+        "dim_product_hierarchy.member_label": { value: "Total Horizon" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon" },
         "dim_product_hierarchy.level_num": { value: 0 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "Holiday Inn" },
+        "long_metrics.brand": { value: "Harbor Inn" },
         "long_metrics.brand_collection": { value: "Essentials" },
         "long_metrics.total_sale_price": { value: 100000, rendered: "$100,000" },
       },
       {
         "dim_product_hierarchy.member_id": { value: "ALL" },
         "dim_product_hierarchy.parent_id": { value: "ROOT" },
-        "dim_product_hierarchy.member_label": { value: "Total IHG" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG" },
+        "dim_product_hierarchy.member_label": { value: "Total Horizon" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon" },
         "dim_product_hierarchy.level_num": { value: 0 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "Holiday Inn Express" },
+        "long_metrics.brand": { value: "Harbor Inn Express" },
         "long_metrics.brand_collection": { value: "Essentials" },
         "long_metrics.total_sale_price": { value: 150000, rendered: "$150,000" },
       },
       {
         "dim_product_hierarchy.member_id": { value: "ALL" },
         "dim_product_hierarchy.parent_id": { value: "ROOT" },
-        "dim_product_hierarchy.member_label": { value: "Total IHG" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG" },
+        "dim_product_hierarchy.member_label": { value: "Total Horizon" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon" },
         "dim_product_hierarchy.level_num": { value: 0 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "InterContinental" },
+        "long_metrics.brand": { value: "Grand Meridian" },
         "long_metrics.brand_collection": { value: "Luxury & Lifestyle" },
         "long_metrics.total_sale_price": { value: 220000, rendered: "$220,000" },
       },
       {
         "dim_product_hierarchy.member_id": { value: "ALL" },
         "dim_product_hierarchy.parent_id": { value: "ROOT" },
-        "dim_product_hierarchy.member_label": { value: "Total IHG" },
-        "dim_product_hierarchy.member_path": { value: "Total IHG" },
+        "dim_product_hierarchy.member_label": { value: "Total Horizon" },
+        "dim_product_hierarchy.member_path": { value: "Total Horizon" },
         "dim_product_hierarchy.level_num": { value: 0 },
         "dim_product_hierarchy.is_leaf": { value: "No" },
-        "long_metrics.brand": { value: "Six Senses" },
+        "long_metrics.brand": { value: "Solstice Resorts" },
         "long_metrics.brand_collection": { value: "Luxury & Lifestyle" },
         "long_metrics.total_sale_price": { value: 80000, rendered: "$80,000" },
       },
@@ -1874,18 +1874,18 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
     const brandTree = buildSecondaryHierarchyTree(brandBreakdownDim, rows, pcConfig);
     const totalNode = brandTree.find((n) => n.id === "BR:TOTAL")!;
     const essentialsNode = brandTree.find((n) => n.id === "BR:COLL:Essentials")!;
-    const hiLeaf = brandTree.find((n) => n.id === "BR:LEAF:Holiday Inn")!;
-    const icLeaf = brandTree.find((n) => n.id === "BR:LEAF:InterContinental")!;
+    const hiLeaf = brandTree.find((n) => n.id === "BR:LEAF:Harbor Inn")!;
+    const icLeaf = brandTree.find((n) => n.id === "BR:LEAF:Grand Meridian")!;
 
     // Default (undefined selectedNodeIds) -> all nodes are "all"
     expect(getSecondaryNodeTriState(totalNode, brandTree, undefined)).toBe("all");
     expect(getSecondaryNodeTriState(essentialsNode, brandTree, undefined)).toBe("all");
 
-    // Start from Select None ([]), then select ONLY "Holiday Inn" ($100k) and "InterContinental" ($220k)
+    // Start from Select None ([]), then select ONLY "Harbor Inn" ($100k) and "Grand Meridian" ($220k)
     let selectedIds = toggleSecondaryNodeTriState(hiLeaf, brandTree, []);
     selectedIds = toggleSecondaryNodeTriState(icLeaf, brandTree, selectedIds);
 
-    // Essentials has 2 leaves (Holiday Inn, Holiday Inn Express) -> 1 selected => "some" (indeterminate)
+    // Essentials has 2 leaves (Harbor Inn, Harbor Inn Express) -> 1 selected => "some" (indeterminate)
     expect(getSecondaryNodeTriState(essentialsNode, brandTree, selectedIds)).toBe("some");
     expect(getSecondaryNodeTriState(hiLeaf, brandTree, selectedIds)).toBe("all");
     expect(getSecondaryNodeTriState(totalNode, brandTree, selectedIds)).toBe("some");
@@ -1904,7 +1904,7 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       },
     );
 
-    // Ancestor branches of the selected brands auto-expand, non-selected branches (Six Senses, Other Brands, Holiday Inn Express) are filtered out,
+    // Ancestor branches of the selected brands auto-expand, non-selected branches (Solstice Resorts, Other Brands, Harbor Inn Express) are filtered out,
     // AND parent rollups (Total Brands, Hotel Brands, Essentials) dynamically aggregate ONLY the selected brands ($100k + $220k = $320k)!
     expect(
       projectedFiltered.queryResponse.data.map((r: any) => ({
@@ -1914,25 +1914,25 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
     ).toEqual([
       { brand: "Total Brands", sales: "$320,000" },
       { brand: "Hotel Brands", sales: "$320,000" },
-      { brand: "Hotel Brands excl Six Senses", sales: "$320,000" },
+      { brand: "Hotel Brands excl Solstice", sales: "$320,000" },
       { brand: "Essentials", sales: "$100,000" },
-      { brand: "Holiday Inn", sales: "$100,000" },
+      { brand: "Harbor Inn", sales: "$100,000" },
       { brand: "Luxury & Lifestyle", sales: "$220,000" },
-      { brand: "InterContinental", sales: "$220,000" },
+      { brand: "Grand Meridian", sales: "$220,000" },
     ]);
 
     // Search in Secondary Filter Modal returns matching leaf + its full ancestor chain
     const searchedNodes = getVisibleSecondaryFilterModalNodes(
       brandTree,
       ["BR:TOTAL"],
-      "Holiday Inn Express",
+      "Harbor Inn Express",
     );
     expect(searchedNodes.map((n) => n.id)).toEqual([
       "BR:TOTAL",
       "BR:HOTEL_BRANDS",
-      "BR:HOTEL_EXCL_SX",
+      "BR:HOTEL_EXCL_SR",
       "BR:COLL:Essentials",
-      "BR:LEAF:Holiday Inn Express",
+      "BR:LEAF:Harbor Inn Express",
     ]);
 
     // Render LookBaseSecondaryFilterModal to verify full ragged hierarchy UI
@@ -1951,9 +1951,9 @@ describe("LookBase Multidimensional Engine & (member_id, parent_id) Hierarchy In
       }),
     );
     expect(modalHtml).toContain("Column Hierarchy Filter — Brand");
-    expect(modalHtml).toContain("Hotel Brands excl Six Senses");
-    expect(modalHtml).toContain("Holiday Inn");
-    expect(modalHtml).toContain("InterContinental");
+    expect(modalHtml).toContain("Hotel Brands excl Solstice");
+    expect(modalHtml).toContain("Harbor Inn");
+    expect(modalHtml).toContain("Grand Meridian");
   });
 
   test("23. Hierarchy Dimension Column Sort Disabling (isHierarchyDimensionColumnId & filterOutHierarchyClientSorts)", () => {

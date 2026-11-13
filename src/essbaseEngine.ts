@@ -361,8 +361,8 @@ export function buildHierarchiesFromOutlineRows(
       if (a.id === defaultHierarchyId) return -1;
       if (b.id === defaultHierarchyId) return 1;
     }
-    if (a.id === "total_ihg" || a.id === "product") return -1;
-    if (b.id === "total_ihg" || b.id === "product") return 1;
+    if (a.id === "total_horizon" || a.id === "product") return -1;
+    if (b.id === "total_horizon" || b.id === "product") return 1;
     return a.label.localeCompare(b.label);
   });
 
@@ -2872,30 +2872,31 @@ export function mergeOutlineRows(
   return Array.from(byId.values());
 }
 
-export const IHG_BRAND_TO_COLLECTION: Record<string, string> = {
-  "Six Senses": "Luxury & Lifestyle",
-  Regent: "Luxury & Lifestyle",
-  InterContinental: "Luxury & Lifestyle",
-  "Vignette Collection": "Luxury & Lifestyle",
-  Kimpton: "Luxury & Lifestyle",
-  "Hotel Indigo": "Luxury & Lifestyle",
-  voco: "Premium",
-  HUALUXE: "Premium",
-  "Crowne Plaza": "Premium",
-  "EVEN Hotels": "Premium",
-  Ruby: "Premium",
-  "Holiday Inn Express": "Essentials",
-  "Holiday Inn": "Essentials",
-  "avid hotels": "Essentials",
-  Garner: "Essentials",
-  "Atwell Suites": "Suites",
-  "Staybridge Suites": "Suites",
-  "Holiday Inn Club Vacations": "Suites",
-  "Candlewood Suites": "Suites",
-  Iberostar: "Other Brand Segments",
+export const HOSPITALITY_BRAND_TO_COLLECTION: Record<string, string> = {
+  "Solstice Resorts": "Luxury & Lifestyle",
+  "Royal Crest": "Luxury & Lifestyle",
+  "Grand Meridian": "Luxury & Lifestyle",
+  "Tapestry Reserve": "Luxury & Lifestyle",
+  "Verve Boutique": "Luxury & Lifestyle",
+  "Cobalt Hotel": "Luxury & Lifestyle",
+  "Lumina Hotels": "Premium",
+  Lumina: "Premium",
+  "Jade Pavilion": "Premium",
+  "Sovereign Plaza": "Premium",
+  "Vitality Hotels": "Premium",
+  "Garnet Hotels": "Premium",
+  "Harbor Inn Express": "Essentials",
+  "Harbor Inn": "Essentials",
+  "Zest Hotels": "Essentials",
+  "Wayfarer Inn": "Essentials",
+  "Arbor Suites": "Suites",
+  "Bridgeview Suites": "Suites",
+  "Harbor Club Vacations": "Suites",
+  "Hearthstone Suites": "Suites",
+  "Costa Sol Resorts": "Other Brand Segments",
   "Independent Brand": "Other Brand Segments",
   Masterbrand: "Other Brand Segments",
-  "Mr and Mrs Smith": "Other Brand Segments",
+  "Curated Stays": "Other Brand Segments",
   "No Brand": "Other Brand Segments",
   PAL: "Other Brand Segments",
   Unbranded: "Other Brand Segments",
@@ -3065,11 +3066,11 @@ function rowHasAnyNonZeroNumeric(row: Record<string, any>, pcConfig?: ParentChil
 
 /**
  * Builds an in-column drillable Secondary Hierarchy Tree for a selected breakdown dimension.
- * - For `brand` (`long_metrics.brand`), builds the 5-level IHG Brand Hierarchy:
+ * - For `brand` (`long_metrics.brand`), builds the 5-level Hospitality Brand Hierarchy:
  *   L0 `Total Brands`
  *     ├─ L1 `Hotel Brands`
- *     │    ├─ L2 `Six Senses Hotel Brands` → L3 `Six Senses`
- *     │    └─ L2 `Hotel Brands excl Six Senses` → L3 Brand Collections → L4 Leaf Brands
+ *     │    ├─ L2 `Solstice Resort Brands` → L3 `Solstice Resorts`
+ *     │    └─ L2 `Hotel Brands excl Solstice` → L3 Brand Collections → L4 Leaf Brands
  *     └─ L1 `Other Brands` → L2 Other Leaf Brands
  * - For any other dimension, builds a 2-level hierarchy (`All <Dimension>s` → Leaf Members).
  */
@@ -3091,13 +3092,13 @@ export function buildSecondaryHierarchyTree(
       const b = readDimValFromRow(r, dimDef.fieldName);
       if (!b) continue;
       const rowColl = readDimValFromRow(r, "long_metrics.brand_collection");
-      const resolvedColl = rowColl || IHG_BRAND_TO_COLLECTION[b] || "Other Brand Segments";
+      const resolvedColl = rowColl || HOSPITALITY_BRAND_TO_COLLECTION[b] || "Other Brand Segments";
       if (!brandToColl.has(b)) {
         brandToColl.set(b, resolvedColl);
       }
     }
     if (brandToColl.size === 0) {
-      for (const [b, c] of Object.entries(IHG_BRAND_TO_COLLECTION)) {
+      for (const [b, c] of Object.entries(HOSPITALITY_BRAND_TO_COLLECTION)) {
         brandToColl.set(b, c);
       }
     }
@@ -3108,7 +3109,7 @@ export function buildSecondaryHierarchyTree(
     const otherBrands: string[] = [];
 
     for (const b of allBrands) {
-      if (b === "Six Senses") continue;
+      if (b === "Solstice Resorts") continue;
       const coll = brandToColl.get(b) || "Other Brand Segments";
       if (coll === "Other Brand Segments" || coll === "Other Brands") {
         otherBrands.push(b);
@@ -3118,12 +3119,12 @@ export function buildSecondaryHierarchyTree(
       }
     }
 
-    const hotelExclSxBrands = Array.from(collToBrands.values()).flat();
-    const hotelBrandsAll = Array.from(new Set(["Six Senses", ...hotelExclSxBrands]));
+    const hotelExclSrBrands = Array.from(collToBrands.values()).flat();
+    const hotelBrandsAll = Array.from(new Set(["Solstice Resorts", ...hotelExclSrBrands]));
     const otherCanonicalLeafValues =
       otherBrands.length > 0
         ? otherBrands
-        : Object.entries(IHG_BRAND_TO_COLLECTION)
+        : Object.entries(HOSPITALITY_BRAND_TO_COLLECTION)
             .filter(([, c]) => c === "Other Brand Segments")
             .map(([b]) => b);
 
@@ -3146,28 +3147,28 @@ export function buildSecondaryHierarchyTree(
         leafValues: hotelBrandsAll,
       },
       {
-        id: "BR:SIX_SENSES_GROUP",
+        id: "BR:SOLSTICE_GROUP",
         parentId: "BR:HOTEL_BRANDS",
-        label: "Six Senses Hotel Brands",
+        label: "Solstice Resort Brands",
         level: 2,
         isLeaf: false,
-        leafValues: ["Six Senses"],
+        leafValues: ["Solstice Resorts"],
       },
       {
-        id: "BR:LEAF:Six Senses",
-        parentId: "BR:SIX_SENSES_GROUP",
-        label: "Six Senses",
+        id: "BR:LEAF:Solstice Resorts",
+        parentId: "BR:SOLSTICE_GROUP",
+        label: "Solstice Resorts",
         level: 3,
         isLeaf: true,
-        leafValues: ["Six Senses"],
+        leafValues: ["Solstice Resorts"],
       },
       {
-        id: "BR:HOTEL_EXCL_SX",
+        id: "BR:HOTEL_EXCL_SR",
         parentId: "BR:HOTEL_BRANDS",
-        label: "Hotel Brands excl Six Senses",
+        label: "Hotel Brands excl Solstice",
         level: 2,
-        isLeaf: hotelExclSxBrands.length === 0,
-        leafValues: hotelExclSxBrands,
+        isLeaf: hotelExclSrBrands.length === 0,
+        leafValues: hotelExclSrBrands,
       },
     ];
 
@@ -3183,7 +3184,7 @@ export function buildSecondaryHierarchyTree(
       const collId = `BR:COLL:${coll}`;
       tree.push({
         id: collId,
-        parentId: "BR:HOTEL_EXCL_SX",
+        parentId: "BR:HOTEL_EXCL_SR",
         label: coll,
         level: 3,
         isLeaf: brandsInColl.length === 0,
@@ -3318,7 +3319,7 @@ export function getAllSecondaryNodeIds(tree: SecondaryHierarchyNode[]): string[]
 
 /**
  * Computes the tri-state ("all" | "some" | "none") for a node in a Secondary Ragged Hierarchy tree
- * (e.g. Brand Hierarchy `Total Brands` -> `Hotel Brands` -> `Hotel Brands excl Six Senses` -> `Suites` -> `Atwell Suites`).
+ * (e.g. Brand Hierarchy `Total Brands` -> `Hotel Brands` -> `Hotel Brands excl Solstice` -> `Suites` -> `Arbor Suites`).
  * - When `selectedNodeIds` is `undefined`, all nodes are considered selected ("all").
  * - When `selectedNodeIds` is an array (including `[]` for Select None), evaluates how many leaf nodes
  *   in this node's subtree are selected.
@@ -3363,7 +3364,7 @@ export function getSecondaryNodeTriState(
  * Toggles a node (leaf or parent rollup) in a Secondary Ragged Hierarchy tree filter:
  * - Toggling a parent node (e.g. `Suites` or `Luxury & Lifestyle`) selects or deselects all of its
  *   descendant nodes and leaf brands, and synchronizes ancestor rollup IDs.
- * - Toggling a leaf node (e.g. `Holiday Inn` or `Atwell Suites`) selects or deselects that leaf
+ * - Toggling a leaf node (e.g. `Harbor Inn` or `Arbor Suites`) selects or deselects that leaf
  *   and keeps ancestor rollup nodes included whenever at least one descendant leaf is selected.
  */
 export function toggleSecondaryNodeTriState(
